@@ -1,0 +1,77 @@
+ps
+ps -f
+top
+sleep 120 &
+jobpid=$!
+ps -p "$jobpid"
+jobs -l
+fg
+bg
+jobs
+kill "$jobpid"
+wait "$jobpid"
+jobs
+Command / key
+Action
+
+ps
+Process snapshot
+
+top
+Live monitoring; q exits
+
+jobs
+Jobs in current shell
+
+fg
+Bring a job to foreground
+
+bg
+Resume a stopped job in background
+
+Ctrl+Z
+Suspend foreground job
+
+kill PID
+Signal the selected process
+
+mkdir -p ~/os-lab/s2/script-lab
+cd ~/os-lab/s2/script-lab
+touch a.txt b.txt
+nano backup.sh
+#!/usr/bin/env bash
+set -u
+mkdir -p backup || exit 1
+count=0
+for file in *.txt; do
+    [ -f "$file" ] || continue
+    if [ -e "backup/$file" ]; then
+        printf 'Skipped: %s (exists)\n' "$file"
+    elif cp -- "$file" backup/; then
+        printf 'Copied: %s\n' "$file"
+        count=$((count + 1))
+    else
+        printf 'Copy failed: %s\n' "$file" >&2
+        exit 1
+    fi
+done
+printf 'Files copied: %d\n' "$count"
+chmod u+x backup.sh
+./backup.sh
+ls backup
+./backup.sh
+Sample ls -l after both symbolic and octal changes:
+-rw-r----- 1 student student 16 Dec 22 10:30 access.txt
+File owner, group, size and date may vary.
+Sample output (same owner/group):
+uid=1000(student) gid=1000(student) groups=1000(student)
+-rw------- 1 student student 16 Dec 22 10:30 access.txt
+[1] 2450
+[1]+ 2450 Running    sleep 120 &
+[1]+ Stopped         sleep 120
+[1]+ sleep 120 &
+[1]+ Terminated      sleep 120
+Sample first run:
+Copied: a.txt
+Copied: b.txt
+Files copied: 2

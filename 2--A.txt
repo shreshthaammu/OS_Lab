@@ -1,0 +1,54 @@
+Inspect and modify permissions
+mkdir -p ~/os-lab/s2
+cd ~/os-lab/s2
+printf "Permission demo\n" > access.txt
+ls -l access.txt
+chmod u=rw,g=r,o= access.txt
+ls -l access.txt
+chmod 640 access.txt
+ls -l access.txt
+Permission modes
+Octal
+Symbolic
+Meaning
+
+0
+---
+None
+
+4
+r--
+Read
+
+5
+r-x
+Read + execute
+
+6
+rw-
+Read + write
+
+7
+rwx
+All three
+
+Symbolic versus octal
+chmod u+x access.txt
+chmod go-w access.txt
+chmod 600 access.txt
+ls -l access.txt
+cd ~/os-lab/s2
+id
+ls -l access.txt
+chown "$(id -un):$(id -gn)" access.txt
+ls -l access.txt
+New regular file
+New directory
+
+022
+644 (rw-r--r--)
+755 (rwxr-xr-x)
+
+077
+600 (rw-------)
+700 (rwx------)

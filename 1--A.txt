@@ -1,0 +1,33 @@
+File and directory navigation
+mkdir -p ~/os-lab/s1
+cd ~/os-lab/s1
+pwd
+mkdir notes backup
+cd notes
+pwd
+cd ..
+ls
+cd /
+pwd
+cd ~/os-lab/s1
+Create, copy, move and delete files
+touch notes/a.txt
+printf "Linux\nShell\nOS\n" > notes/a.txt
+cp notes/a.txt backup/a.txt
+mv notes/a.txt notes/report.txt
+ls -l notes backup
+cat notes/report.txt
+mkdir empty
+rmdir empty
+rm -i backup/a.txt
+cp retains the source; mv changes its name or location. rmdir removes only an empty directory. rm normally does not send files to Trash.
+Explore command help
+man ls
+Press Space for the next page, /word to search and q to quit. If man is not installed, use ls --help.
+Read file contents
+cd ~/os-lab/s1
+cat notes/report.txt
+more notes/report.txt
+head -n 2 notes/report.txt
+tail -n 1 notes/report.txt
+For a longer file, the pager more avoids scrolling all the way through the terminal at once.
